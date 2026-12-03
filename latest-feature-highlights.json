@@ -1,15 +1,85 @@
 {
-  "revision": "6d018533c57d94ea12e17817df3fbad5e6a5d639",
+  "revision": "75cfdd58e7f9fcb6d6ed57b46a9bf5df4f2772f7",
   "items": [
-    {"title":"Dungeon Complete","category":"World building","description":"Play or customize Reactor Station, a third-person action game with robot guards, a boss, inventory, upgrades and a PocketStation minigame. Choose C++, Blueprint or Lua for the game rules.","guide":"docs/dungeon-complete.md","source":"resources/templates/dungeon-complete/README.md"},
-    {"title":"Six starters in three languages","category":"Blueprints & code","description":"Create Basic, Sample, Third Person, Platformer 2D, Dungeon or Dungeon Complete in C++, Blueprint or Lua. All three variants share the same scenes and assets. Lua gameplay compiles ahead of time to native C++ for PSX.","guide":"docs/starter-templates.md","source":"docs/starter-templates.md"},
-    {"title":"Gameplay actions and input contexts","category":"Gameplay & Actors","description":"Bind controller inputs to named actions. Let gameplay, menus and conversations take turns handling the same buttons through temporary contexts.","guide":"docs/gameplay-controls.md","source":"runtime/gameplay_control.hpp"},
-    {"title":"World interaction helpers","category":"Gameplay & Actors","description":"Place and extend reflected actors for examination, NPC dialogue, pickups, doors and switches in any of the three gameplay languages.","guide":"docs/world-gameplay-helpers.md","source":"runtime/world_gameplay.hpp"},
-    {"title":"Dialogue widgets","category":"UI & HUD","description":"Author conversations with lines, choices, conditions and actions. Present them through a UIActor derived from DialoguePresenter.","guide":"docs/dialogue-widgets.md","source":"runtime/dialogue.hpp"},
-    {"title":"Shared character movement and animation","category":"Gameplay & Actors","description":"Drive 2D and 3D character movement with shared motors and use gameplay state to select animation. The starter languages use the same underlying components.","guide":"docs/character-motor.md","source":"runtime/character3d.hpp"},
-    {"title":"Gameplay camera rigs","category":"Rendering & animation","description":"Configure camera follow and aiming through shared rigs and projection helpers.","guide":"docs/camera-rigs.md","source":"runtime/camera_rig.hpp"},
-    {"title":"Health helpers","category":"Gameplay & Actors","description":"Apply damage and healing with shared, bounded health arithmetic through HealthState and HealthLibrary.","guide":"docs/health.md","source":"runtime/health.hpp"},
-    {"title":"Pooled projectiles","category":"Gameplay & Actors","description":"Fire and update projectiles from a bounded pool backed by the 3D collision system.","guide":"docs/projectiles.md","source":"runtime/projectile3d.hpp"},
-    {"title":"Shared 3D query context","category":"Gameplay & Actors","description":"Use a reflected component to perform 3D gameplay queries through the existing collision backend.","guide":"docs/spatial-query-context.md","source":"runtime/world_gameplay.hpp"}
+    {
+      "title": "Race template",
+      "category": "World building",
+      "description": "Drive a three-lap antigravity time trial on Meridian Circuit. Edit the track spline and Lua scripts to make your own course and tune the hovercraft.",
+      "guide": "docs/projects.md#race",
+      "source": "src/race_template.rs",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "Spline 3D authoring",
+      "category": "World building",
+      "description": "Shape open paths and closed circuits. Bank control points, assign materials by segment, and bake roads, railings or walls.",
+      "guide": "docs/blockout.md#build-along-a-3d-spline",
+      "source": "src/spline_editor.rs",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "Spline sampling in Lua",
+      "category": "Gameplay & Actors",
+      "description": "Sample position, rotation, track width and markers at a distance along a spline. Race uses the samples to align the hovercraft and camera through inversions.",
+      "guide": "docs/blockout.md#build-along-a-3d-spline",
+      "source": "runtime/spline_path.inl",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "Geometry editing mode",
+      "category": "World building",
+      "description": "Edit faces, edges and vertices in a dedicated Scene mode. Select elements by box or paint and revert a session as one undo step.",
+      "guide": "docs/blockout.md#geometry-editing-mode",
+      "source": "src/mesh_editor.rs",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "PSX texture correction",
+      "category": "World building",
+      "description": "Preview the triangle cost and subdivide long edges to reduce affine texture distortion. Subdivision preserves materials and keeps neighboring faces joined.",
+      "guide": "docs/blockout.md#texture-correction",
+      "source": "src/mesh_subdivide.rs",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "Global search",
+      "category": "Editor & projects",
+      "description": "Press Ctrl+P to find scripts, scenes, assets, open-scene actors, settings and editor commands. Filter by type or revisit recent results.",
+      "guide": "docs/editor.md#global-search",
+      "source": "src/global_search.rs",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "macOS setup and Finder packaging",
+      "category": "Build & deploy",
+      "description": "Set up or repair the pinned tools on Apple Silicon. A locally built Finder app includes the paired editor and reflection extractor.",
+      "guide": "docs/getting-started.md#install-and-run",
+      "source": "tools/package-macos-app.sh",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "Windows runner metadata",
+      "category": "Build & deploy",
+      "description": "Native PC Play runners carry version metadata, a Windows application manifest and the Epok icon.",
+      "guide": "docs/releases/v0.11.0.md#search-selection-and-platform-tools",
+      "source": "src/runner_resources.rs",
+      "introduced": "v0.11.0"
+    },
+    {
+      "title": "Optional disc system-area license",
+      "category": "Build & deploy",
+      "description": "Package a homebrew BIN/CUE or ISO for a compatible loader with the system-area license field empty. Epok validates the path when you provide a file.",
+      "guide": "runtime/README.md#audio",
+      "source": "src/disc.rs",
+      "introduced": "v0.11.2"
+    },
+    {
+      "title": "Operation cancellation",
+      "category": "Editor & projects",
+      "description": "The progress dialog disables Cancel operation while the current build or Play operation is stopping to prevent repeated stop requests.",
+      "guide": "docs/releases/v0.11.2.md",
+      "source": "src/busy_ui.rs",
+      "introduced": "v0.11.2"
+    }
   ]
 }

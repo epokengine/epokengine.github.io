@@ -41,7 +41,8 @@ SDK revision. The generated API can also be imported from a detached worktree.
 After fetching the engine release tag, sync from that tag:
 
 ```sh
-python tools/sync-content.py /path/to/Epok v0.10.0 /path/to/Epok-v0.10.0-api
+python tools/sync-content.py /path/to/Epok v0.11.2
+node tools/verify-api-sources.mjs /path/to/Epok
 npm run build
 npm run check
 ```
@@ -55,7 +56,8 @@ the build tool. Evidence-backed corrections to older synced prose live in
 
 The landing Feature Explorer combines the committed feature catalog with
 `latest-feature-highlights.json`. Refresh the highlights against a committed
-engine release; verify each description and source path. Counts and static
+engine release and record the version that introduced each feature. Verify
+each description, guide link and source path. Counts and static
 rows are derived from the data. The widget supports category/search/latest
 filters and a JavaScript-free disclosure view.
 
@@ -64,18 +66,15 @@ with responsive styling in `assets/architecture.css`. Solid connectors describe
 the current build path; the dashed undisclosed-target teaser is editorial, not
 an implemented backend. Discord navigation is shared across every generated page.
 
-The v0.10.0 tag carries an older generated API catalog. In a detached worktree
-at v0.10.0, run the engine's `tools/generate-api-reference.py` with the pinned
+The API verification compares the recorded header hashes against the committed
+engine and pinned Nugget blobs and checks for extraction diagnostics. The
+pinned Nugget commit must exist in the checkout's submodule Git repository.
+For older tags with a stale API catalog, such as v0.10.0, run the engine's
+`tools/generate-api-reference.py` in a detached worktree at the tag with the pinned
 Nugget checkout, Clang bindings and MIPS compiler. Pass that worktree as the
-third argument above to import its regenerated API while syncing the guides
-from the tag. Omit the worktree argument for a release with a current catalog.
-After syncing, run
-`node tools/verify-api-sources.mjs /path/to/Epok` to compare every recorded
-header hash against the committed engine and pinned Nugget blobs and reject
-extraction diagnostics. The pinned Nugget commit must exist in the checkout's
-submodule Git repository. If the committed generated reference is stale or has
-diagnostics, regenerate it in an isolated worktree before importing; never use
-uncommitted engine changes as a published snapshot. The [API audit](notes/documentation-api-audit-2026-11-06.md) records the current review and its limits.
+third argument to `sync-content.py` to import the regenerated API from the
+same revision. The [API audit](notes/documentation-api-audit-2026-11-06.md)
+records the earlier review and its limits.
 
 The documentation index offers learning paths for Blueprints, Lua, VFX,
 terrain and navigation, dungeon generation, and 2D platforming. Keep tutorials

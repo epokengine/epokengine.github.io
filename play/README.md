@@ -12,7 +12,8 @@ To replace it, create a Dungeon Complete project with the matching official
 editor, choose C++ and set Play data to CD on demand. Build for PSX and
 package the resulting BIN and CUE together at the root of the ZIP.
 Keep the game and runtime notices alongside the disc. Test the resulting
-archive through the homepage player and record its new checksums here.
+archive through the homepage player, record its new checksums here and
+update `playableRelease` in `tools/playable-section.mjs`.
 
 The player loads EmulatorJS 4.2.3 and PCSX-ReARMed from the EmulatorJS CDN
 and boots the disc with the core's built-in HLE BIOS. The core remap enables

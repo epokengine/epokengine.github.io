@@ -2,7 +2,7 @@
 
 > **Header:** `"object_model.hpp"` · **Tier:** Epok runtime API · **Source:** [open header](../../../runtime/object_model.hpp)
 
-This module covers the object model module. It documents 377 public callables declared directly in this header.
+This module covers the object model module. It documents 378 public callables declared directly in this header.
 
 ## Declared types
 
@@ -371,6 +371,7 @@ This module covers the object model module. It documents 377 public callables de
 - [`epok::TextComponent::set_enabled`](#epok-textcomponent-set-enabled-1) — Sets enabled as part of the object model module.
 - [`epok::TextComponent::set_font_index`](#epok-textcomponent-set-font-index-1) — The cooked font this label draws from, in export order; -1 is the built-in 8x16 atlas.
 - [`epok::TextComponent::set_number`](#epok-textcomponent-set-number-1) — Sets number as part of the object model module.
+- [`epok::TextComponent::set_stopwatch`](#epok-textcomponent-set-stopwatch-1) — Time-trial and HUD clocks, in minutes, seconds and hundredths.
 - [`epok::TextComponent::set_text_key`](#epok-textcomponent-set-text-key-1) — Shows string table entry `key` (its number in the Localization editor) in the current language, and keeps following it when the language changes.
 - [`epok::TextComponent::set_text_word`](#epok-textcomponent-set-text-word-1) — Sets text word as part of the object model module.
 - [`epok::TextComponent::set_unsigned`](#epok-textcomponent-set-unsigned-1) — Sets unsigned as part of the object model module.
@@ -400,7 +401,7 @@ This module covers the object model module. It documents 377 public callables de
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1095](../../../runtime/object_model.hpp#L1095)
+- **Declared at:** [line 1103](../../../runtime/object_model.hpp#L1103)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -433,7 +434,7 @@ auto result = object.class_id();
 ActorComponent* default_root() override
 ```
 
-- **Declared at:** [line 1097](../../../runtime/object_model.hpp#L1097)
+- **Declared at:** [line 1105](../../../runtime/object_model.hpp#L1105)
 - **Kind:** `cxx method`
 
 **Returns.** Returns `ActorComponent *`. Check the purpose and failure notes before using the value.
@@ -466,7 +467,7 @@ auto result = object.default_root();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1088](../../../runtime/object_model.hpp#L1088)
+- **Declared at:** [line 1096](../../../runtime/object_model.hpp#L1096)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -499,7 +500,7 @@ auto result = object.class_id();
 ActorComponent* default_root() override
 ```
 
-- **Declared at:** [line 1090](../../../runtime/object_model.hpp#L1090)
+- **Declared at:** [line 1098](../../../runtime/object_model.hpp#L1098)
 - **Kind:** `cxx method`
 
 **Returns.** Returns `ActorComponent *`. Check the purpose and failure notes before using the value.
@@ -3111,7 +3112,7 @@ auto result = object.volume();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1078](../../../runtime/object_model.hpp#L1078)
+- **Declared at:** [line 1086](../../../runtime/object_model.hpp#L1086)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -3144,7 +3145,7 @@ auto result = object.class_id();
 void configure(Fixed radius,Fixed strength,Fixed distance)
 ```
 
-- **Declared at:** [line 1082](../../../runtime/object_model.hpp#L1082)
+- **Declared at:** [line 1090](../../../runtime/object_model.hpp#L1090)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -3190,7 +3191,7 @@ object.configure(radius, strength, distance);
 bool enabled() const
 ```
 
-- **Declared at:** [line 1080](../../../runtime/object_model.hpp#L1080)
+- **Declared at:** [line 1088](../../../runtime/object_model.hpp#L1088)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -3223,7 +3224,7 @@ auto result = object.enabled();
 ActorData* entity_slot() const
 ```
 
-- **Declared at:** [line 1079](../../../runtime/object_model.hpp#L1079)
+- **Declared at:** [line 1087](../../../runtime/object_model.hpp#L1087)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ActorData *`. Check the purpose and failure notes before using the value.
@@ -3256,7 +3257,7 @@ auto result = object.entity_slot();
 void set_enabled(bool value)
 ```
 
-- **Declared at:** [line 1081](../../../runtime/object_model.hpp#L1081)
+- **Declared at:** [line 1089](../../../runtime/object_model.hpp#L1089)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -4382,7 +4383,7 @@ auto result = epok::detail::sha256_rotr(value, bits);
 inline size_t dispatch_trigger(Level& level, ObjectId actor, DataHandle other, TriggerPhase phase)
 ```
 
-- **Declared at:** [line 1777](../../../runtime/object_model.hpp#L1777)
+- **Declared at:** [line 1785](../../../runtime/object_model.hpp#L1785)
 - **Kind:** `function decl`
 
 **Parameters**
@@ -4468,7 +4469,7 @@ auto result = epok::find_object_class(id);
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1002](../../../runtime/object_model.hpp#L1002)
+- **Declared at:** [line 1010](../../../runtime/object_model.hpp#L1010)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -4501,7 +4502,7 @@ auto result = object.class_id();
 bool enabled() const
 ```
 
-- **Declared at:** [line 1004](../../../runtime/object_model.hpp#L1004)
+- **Declared at:** [line 1012](../../../runtime/object_model.hpp#L1012)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -4534,7 +4535,7 @@ auto result = object.enabled();
 ActorData* entity_slot() const
 ```
 
-- **Declared at:** [line 1003](../../../runtime/object_model.hpp#L1003)
+- **Declared at:** [line 1011](../../../runtime/object_model.hpp#L1011)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ActorData *`. Check the purpose and failure notes before using the value.
@@ -4567,7 +4568,7 @@ auto result = object.entity_slot();
 bool is_checked() const
 ```
 
-- **Declared at:** [line 1022](../../../runtime/object_model.hpp#L1022)
+- **Declared at:** [line 1030](../../../runtime/object_model.hpp#L1030)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -4602,7 +4603,7 @@ auto result = object.is_checked();
 bool is_focused() const
 ```
 
-- **Declared at:** [line 1029](../../../runtime/object_model.hpp#L1029)
+- **Declared at:** [line 1037](../../../runtime/object_model.hpp#L1037)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -4635,7 +4636,7 @@ auto result = object.is_focused();
 bool is_toggle() const
 ```
 
-- **Declared at:** [line 1024](../../../runtime/object_model.hpp#L1024)
+- **Declared at:** [line 1032](../../../runtime/object_model.hpp#L1032)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -4668,7 +4669,7 @@ auto result = object.is_toggle();
 int32_t neighbor(int dir) const
 ```
 
-- **Declared at:** [line 1008](../../../runtime/object_model.hpp#L1008)
+- **Declared at:** [line 1016](../../../runtime/object_model.hpp#L1016)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Parameters**
@@ -4710,7 +4711,7 @@ auto result = object.neighbor(dir);
 int32_t order() const
 ```
 
-- **Declared at:** [line 1010](../../../runtime/object_model.hpp#L1010)
+- **Declared at:** [line 1018](../../../runtime/object_model.hpp#L1018)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -4743,7 +4744,7 @@ auto result = object.order();
 bool outline_enabled() const
 ```
 
-- **Declared at:** [line 1013](../../../runtime/object_model.hpp#L1013)
+- **Declared at:** [line 1021](../../../runtime/object_model.hpp#L1021)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -4776,7 +4777,7 @@ auto result = object.outline_enabled();
 void set_checked(bool value)
 ```
 
-- **Declared at:** [line 1023](../../../runtime/object_model.hpp#L1023)
+- **Declared at:** [line 1031](../../../runtime/object_model.hpp#L1031)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -4818,7 +4819,7 @@ object.set_checked(value);
 void set_enabled(bool value)
 ```
 
-- **Declared at:** [line 1005](../../../runtime/object_model.hpp#L1005)
+- **Declared at:** [line 1013](../../../runtime/object_model.hpp#L1013)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -4860,7 +4861,7 @@ object.set_enabled(value);
 void set_highlight(int red,int green,int blue)
 ```
 
-- **Declared at:** [line 1012](../../../runtime/object_model.hpp#L1012)
+- **Declared at:** [line 1020](../../../runtime/object_model.hpp#L1020)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -4906,7 +4907,7 @@ object.set_highlight(red, green, blue);
 void set_neighbor(int dir,int actor)
 ```
 
-- **Declared at:** [line 1009](../../../runtime/object_model.hpp#L1009)
+- **Declared at:** [line 1017](../../../runtime/object_model.hpp#L1017)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -4950,7 +4951,7 @@ object.set_neighbor(dir, actor);
 void set_order(int value)
 ```
 
-- **Declared at:** [line 1011](../../../runtime/object_model.hpp#L1011)
+- **Declared at:** [line 1019](../../../runtime/object_model.hpp#L1019)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -4992,7 +4993,7 @@ object.set_order(value);
 void set_outline(bool value)
 ```
 
-- **Declared at:** [line 1014](../../../runtime/object_model.hpp#L1014)
+- **Declared at:** [line 1022](../../../runtime/object_model.hpp#L1022)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -5034,7 +5035,7 @@ object.set_outline(value);
 void set_toggle(bool value)
 ```
 
-- **Declared at:** [line 1025](../../../runtime/object_model.hpp#L1025)
+- **Declared at:** [line 1033](../../../runtime/object_model.hpp#L1033)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -5076,7 +5077,7 @@ object.set_toggle(value);
 bool take(uint8_t event)
 ```
 
-- **Declared at:** [line 1026](../../../runtime/object_model.hpp#L1026)
+- **Declared at:** [line 1034](../../../runtime/object_model.hpp#L1034)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -5118,7 +5119,7 @@ auto result = object.take(event);
 bool take_cancelled()
 ```
 
-- **Declared at:** [line 1020](../../../runtime/object_model.hpp#L1020)
+- **Declared at:** [line 1028](../../../runtime/object_model.hpp#L1028)
 - **Kind:** `cxx method`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -5151,7 +5152,7 @@ auto result = object.take_cancelled();
 bool take_changed()
 ```
 
-- **Declared at:** [line 1018](../../../runtime/object_model.hpp#L1018)
+- **Declared at:** [line 1026](../../../runtime/object_model.hpp#L1026)
 - **Kind:** `cxx method`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -5184,7 +5185,7 @@ auto result = object.take_changed();
 bool take_pressed()
 ```
 
-- **Declared at:** [line 1016](../../../runtime/object_model.hpp#L1016)
+- **Declared at:** [line 1024](../../../runtime/object_model.hpp#L1024)
 - **Kind:** `cxx method`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -5648,7 +5649,7 @@ epok::invalidate_actor_activation();
 inline bool is_active(Object* value)
 ```
 
-- **Declared at:** [line 1796](../../../runtime/object_model.hpp#L1796)
+- **Declared at:** [line 1804](../../../runtime/object_model.hpp#L1804)
 - **Kind:** `function decl`
 
 **Parameters**
@@ -5688,7 +5689,7 @@ auto result = epok::is_active(value);
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 982](../../../runtime/object_model.hpp#L982)
+- **Declared at:** [line 990](../../../runtime/object_model.hpp#L990)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -5721,7 +5722,7 @@ auto result = object.class_id();
 int32_t columns() const
 ```
 
-- **Declared at:** [line 996](../../../runtime/object_model.hpp#L996)
+- **Declared at:** [line 1004](../../../runtime/object_model.hpp#L1004)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -5754,7 +5755,7 @@ auto result = object.columns();
 bool enabled() const
 ```
 
-- **Declared at:** [line 984](../../../runtime/object_model.hpp#L984)
+- **Declared at:** [line 992](../../../runtime/object_model.hpp#L992)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -5787,7 +5788,7 @@ auto result = object.enabled();
 ActorData* entity_slot() const
 ```
 
-- **Declared at:** [line 983](../../../runtime/object_model.hpp#L983)
+- **Declared at:** [line 991](../../../runtime/object_model.hpp#L991)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ActorData *`. Check the purpose and failure notes before using the value.
@@ -5820,7 +5821,7 @@ auto result = object.entity_slot();
 int32_t kind() const
 ```
 
-- **Declared at:** [line 986](../../../runtime/object_model.hpp#L986)
+- **Declared at:** [line 994](../../../runtime/object_model.hpp#L994)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -5853,7 +5854,7 @@ auto result = object.kind();
 Fixed padding_bottom() const
 ```
 
-- **Declared at:** [line 994](../../../runtime/object_model.hpp#L994)
+- **Declared at:** [line 1002](../../../runtime/object_model.hpp#L1002)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -5886,7 +5887,7 @@ auto result = object.padding_bottom();
 Fixed padding_left() const
 ```
 
-- **Declared at:** [line 991](../../../runtime/object_model.hpp#L991)
+- **Declared at:** [line 999](../../../runtime/object_model.hpp#L999)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -5919,7 +5920,7 @@ auto result = object.padding_left();
 Fixed padding_right() const
 ```
 
-- **Declared at:** [line 993](../../../runtime/object_model.hpp#L993)
+- **Declared at:** [line 1001](../../../runtime/object_model.hpp#L1001)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -5952,7 +5953,7 @@ auto result = object.padding_right();
 Fixed padding_top() const
 ```
 
-- **Declared at:** [line 992](../../../runtime/object_model.hpp#L992)
+- **Declared at:** [line 1000](../../../runtime/object_model.hpp#L1000)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -5985,7 +5986,7 @@ auto result = object.padding_top();
 void set_columns(int32_t value)
 ```
 
-- **Declared at:** [line 997](../../../runtime/object_model.hpp#L997)
+- **Declared at:** [line 1005](../../../runtime/object_model.hpp#L1005)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6027,7 +6028,7 @@ object.set_columns(value);
 void set_enabled(bool value)
 ```
 
-- **Declared at:** [line 985](../../../runtime/object_model.hpp#L985)
+- **Declared at:** [line 993](../../../runtime/object_model.hpp#L993)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6069,7 +6070,7 @@ object.set_enabled(value);
 void set_kind(LayoutKind value)
 ```
 
-- **Declared at:** [line 987](../../../runtime/object_model.hpp#L987)
+- **Declared at:** [line 995](../../../runtime/object_model.hpp#L995)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6111,7 +6112,7 @@ object.set_kind(value);
 void set_padding(Fixed left,Fixed top,Fixed right,Fixed bottom)
 ```
 
-- **Declared at:** [line 995](../../../runtime/object_model.hpp#L995)
+- **Declared at:** [line 1003](../../../runtime/object_model.hpp#L1003)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6159,7 +6160,7 @@ object.set_padding(left, top, right, bottom);
 void set_spacing(Fixed x,Fixed y)
 ```
 
-- **Declared at:** [line 990](../../../runtime/object_model.hpp#L990)
+- **Declared at:** [line 998](../../../runtime/object_model.hpp#L998)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6203,7 +6204,7 @@ object.set_spacing(x, y);
 Fixed spacing_x() const
 ```
 
-- **Declared at:** [line 988](../../../runtime/object_model.hpp#L988)
+- **Declared at:** [line 996](../../../runtime/object_model.hpp#L996)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -6236,7 +6237,7 @@ auto result = object.spacing_x();
 Fixed spacing_y() const
 ```
 
-- **Declared at:** [line 989](../../../runtime/object_model.hpp#L989)
+- **Declared at:** [line 997](../../../runtime/object_model.hpp#L997)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -6269,7 +6270,7 @@ auto result = object.spacing_y();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 965](../../../runtime/object_model.hpp#L965)
+- **Declared at:** [line 973](../../../runtime/object_model.hpp#L973)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -6302,7 +6303,7 @@ auto result = object.class_id();
 bool enabled() const
 ```
 
-- **Declared at:** [line 967](../../../runtime/object_model.hpp#L967)
+- **Declared at:** [line 975](../../../runtime/object_model.hpp#L975)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -6335,7 +6336,7 @@ auto result = object.enabled();
 ActorData* entity_slot() const
 ```
 
-- **Declared at:** [line 966](../../../runtime/object_model.hpp#L966)
+- **Declared at:** [line 974](../../../runtime/object_model.hpp#L974)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ActorData *`. Check the purpose and failure notes before using the value.
@@ -6368,7 +6369,7 @@ auto result = object.entity_slot();
 int32_t horizontal_flags() const
 ```
 
-- **Declared at:** [line 969](../../../runtime/object_model.hpp#L969)
+- **Declared at:** [line 977](../../../runtime/object_model.hpp#L977)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -6401,7 +6402,7 @@ auto result = object.horizontal_flags();
 Fixed minimum_height() const
 ```
 
-- **Declared at:** [line 974](../../../runtime/object_model.hpp#L974)
+- **Declared at:** [line 982](../../../runtime/object_model.hpp#L982)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -6434,7 +6435,7 @@ auto result = object.minimum_height();
 Fixed minimum_width() const
 ```
 
-- **Declared at:** [line 973](../../../runtime/object_model.hpp#L973)
+- **Declared at:** [line 981](../../../runtime/object_model.hpp#L981)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -6467,7 +6468,7 @@ auto result = object.minimum_width();
 void set_enabled(bool value)
 ```
 
-- **Declared at:** [line 968](../../../runtime/object_model.hpp#L968)
+- **Declared at:** [line 976](../../../runtime/object_model.hpp#L976)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6509,7 +6510,7 @@ object.set_enabled(value);
 void set_horizontal_flags(int32_t value)
 ```
 
-- **Declared at:** [line 970](../../../runtime/object_model.hpp#L970)
+- **Declared at:** [line 978](../../../runtime/object_model.hpp#L978)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6551,7 +6552,7 @@ object.set_horizontal_flags(value);
 void set_minimum(Fixed width,Fixed height)
 ```
 
-- **Declared at:** [line 975](../../../runtime/object_model.hpp#L975)
+- **Declared at:** [line 983](../../../runtime/object_model.hpp#L983)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6595,7 +6596,7 @@ object.set_minimum(width, height);
 void set_stretch(Fixed value)
 ```
 
-- **Declared at:** [line 977](../../../runtime/object_model.hpp#L977)
+- **Declared at:** [line 985](../../../runtime/object_model.hpp#L985)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6637,7 +6638,7 @@ object.set_stretch(value);
 void set_vertical_flags(int32_t value)
 ```
 
-- **Declared at:** [line 972](../../../runtime/object_model.hpp#L972)
+- **Declared at:** [line 980](../../../runtime/object_model.hpp#L980)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6679,7 +6680,7 @@ object.set_vertical_flags(value);
 Fixed stretch() const
 ```
 
-- **Declared at:** [line 976](../../../runtime/object_model.hpp#L976)
+- **Declared at:** [line 984](../../../runtime/object_model.hpp#L984)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -6712,7 +6713,7 @@ auto result = object.stretch();
 int32_t vertical_flags() const
 ```
 
-- **Declared at:** [line 971](../../../runtime/object_model.hpp#L971)
+- **Declared at:** [line 979](../../../runtime/object_model.hpp#L979)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -6745,7 +6746,7 @@ auto result = object.vertical_flags();
 bool actor_active(const Actor& actor) const
 ```
 
-- **Declared at:** [line 1327](../../../runtime/object_model.hpp#L1327)
+- **Declared at:** [line 1335](../../../runtime/object_model.hpp#L1335)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Parameters**
@@ -6787,7 +6788,7 @@ auto result = object.actor_active(actor);
 ObjectId actor_at(size_t index) const
 ```
 
-- **Declared at:** [line 1147](../../../runtime/object_model.hpp#L1147)
+- **Declared at:** [line 1155](../../../runtime/object_model.hpp#L1155)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Parameters**
@@ -6829,7 +6830,7 @@ auto result = object.actor_at(index);
 size_t actor_count() const
 ```
 
-- **Declared at:** [line 1146](../../../runtime/object_model.hpp#L1146)
+- **Declared at:** [line 1154](../../../runtime/object_model.hpp#L1154)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `size_t`. Check the purpose and failure notes before using the value.
@@ -6862,7 +6863,7 @@ auto result = object.actor_count();
 template<class T> T* add_component(Actor& owner, const char* name = nullptr)
 ```
 
-- **Declared at:** [line 1392](../../../runtime/object_model.hpp#L1392)
+- **Declared at:** [line 1400](../../../runtime/object_model.hpp#L1400)
 - **Kind:** `function template`; qualifiers: `template`
 
 **Parameters**
@@ -6911,7 +6912,7 @@ auto result = object.add_component<T>(owner, name);
 bool bind(ObjectRegistry& value)
 ```
 
-- **Declared at:** [line 1137](../../../runtime/object_model.hpp#L1137)
+- **Declared at:** [line 1145](../../../runtime/object_model.hpp#L1145)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -6953,7 +6954,7 @@ auto result = object.bind(value);
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1133](../../../runtime/object_model.hpp#L1133)
+- **Declared at:** [line 1141](../../../runtime/object_model.hpp#L1141)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -6986,7 +6987,7 @@ auto result = object.class_id();
 ObjectId create_scene_script(const ClassDescriptor& type, const char* name)
 ```
 
-- **Declared at:** [line 1246](../../../runtime/object_model.hpp#L1246)
+- **Declared at:** [line 1254](../../../runtime/object_model.hpp#L1254)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7030,7 +7031,7 @@ auto result = object.create_scene_script(type, name);
 bool destroy_actor(ObjectId actor, EndPlayReason reason = EndPlayReason::Destroyed)
 ```
 
-- **Declared at:** [line 1263](../../../runtime/object_model.hpp#L1263)
+- **Declared at:** [line 1271](../../../runtime/object_model.hpp#L1271)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7074,7 +7075,7 @@ auto result = object.destroy_actor(actor, reason);
 void end_play_all(EndPlayReason reason)
 ```
 
-- **Declared at:** [line 1284](../../../runtime/object_model.hpp#L1284)
+- **Declared at:** [line 1292](../../../runtime/object_model.hpp#L1292)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7116,7 +7117,7 @@ object.end_play_all(reason);
 void frame_update(uint32_t elapsed)
 ```
 
-- **Declared at:** [line 1316](../../../runtime/object_model.hpp#L1316)
+- **Declared at:** [line 1324](../../../runtime/object_model.hpp#L1324)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7158,7 +7159,7 @@ object.frame_update(elapsed);
 template<class T> T* get_component(const Actor& owner) const
 ```
 
-- **Declared at:** [line 1410](../../../runtime/object_model.hpp#L1410)
+- **Declared at:** [line 1418](../../../runtime/object_model.hpp#L1418)
 - **Kind:** `function template`; qualifiers: `const, template`
 
 **Parameters**
@@ -7203,7 +7204,7 @@ auto result = object.get_component<T>(owner);
 template<class T> size_t get_components(const Actor& owner, T** out, size_t capacity) const
 ```
 
-- **Declared at:** [line 1417](../../../runtime/object_model.hpp#L1417)
+- **Declared at:** [line 1425](../../../runtime/object_model.hpp#L1425)
 - **Kind:** `function template`; qualifiers: `const, template`
 
 **Parameters**
@@ -7252,7 +7253,7 @@ auto result = object.get_components<T>(owner, out, capacity);
 ObjectRegistry* registry() const
 ```
 
-- **Declared at:** [line 1144](../../../runtime/object_model.hpp#L1144)
+- **Declared at:** [line 1152](../../../runtime/object_model.hpp#L1152)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ObjectRegistry *`. Check the purpose and failure notes before using the value.
@@ -7285,7 +7286,7 @@ auto result = object.registry();
 bool remove_component(Actor& owner, ObjectId component)
 ```
 
-- **Declared at:** [line 1428](../../../runtime/object_model.hpp#L1428)
+- **Declared at:** [line 1436](../../../runtime/object_model.hpp#L1436)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7329,7 +7330,7 @@ auto result = object.remove_component(owner, component);
 ObjectId scene_script() const
 ```
 
-- **Declared at:** [line 1148](../../../runtime/object_model.hpp#L1148)
+- **Declared at:** [line 1156](../../../runtime/object_model.hpp#L1156)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ObjectId`. Check the purpose and failure notes before using the value.
@@ -7362,7 +7363,7 @@ auto result = object.scene_script();
 bool set_active(ObjectId actor, bool active)
 ```
 
-- **Declared at:** [line 1336](../../../runtime/object_model.hpp#L1336)
+- **Declared at:** [line 1344](../../../runtime/object_model.hpp#L1344)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7406,7 +7407,7 @@ auto result = object.set_active(actor, active);
 bool set_logical_parent(ObjectId child,ObjectId parent)
 ```
 
-- **Declared at:** [line 1149](../../../runtime/object_model.hpp#L1149)
+- **Declared at:** [line 1157](../../../runtime/object_model.hpp#L1157)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7450,7 +7451,7 @@ auto result = object.set_logical_parent(child, parent);
 virtual ObjectId spawn_actor(const ClassDescriptor& type, const char* name, ObjectId logical_parent = {})
 ```
 
-- **Declared at:** [line 1236](../../../runtime/object_model.hpp#L1236)
+- **Declared at:** [line 1244](../../../runtime/object_model.hpp#L1244)
 - **Kind:** `cxx method`; qualifiers: `virtual`
 
 **Parameters**
@@ -7498,7 +7499,7 @@ auto result = object.spawn_actor(type, name, logical_parent);
 size_t spawn_batch(const ActorSpawnRequest* requests, size_t count, ObjectId* out, ActorPrepareFn prepare = nullptr)
 ```
 
-- **Declared at:** [line 1177](../../../runtime/object_model.hpp#L1177)
+- **Declared at:** [line 1185](../../../runtime/object_model.hpp#L1185)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -7546,7 +7547,7 @@ auto result = object.spawn_batch(requests, count, out, prepare);
 ObjectStats stats() const
 ```
 
-- **Declared at:** [line 1145](../../../runtime/object_model.hpp#L1145)
+- **Declared at:** [line 1153](../../../runtime/object_model.hpp#L1153)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ObjectStats`. Check the purpose and failure notes before using the value.
@@ -7579,7 +7580,7 @@ auto result = object.stats();
 void tick(Fixed delta)
 ```
 
-- **Declared at:** [line 1295](../../../runtime/object_model.hpp#L1295)
+- **Declared at:** [line 1303](../../../runtime/object_model.hpp#L1303)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -10662,7 +10663,7 @@ epok::ObjectRegistryStorage value();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1068](../../../runtime/object_model.hpp#L1068)
+- **Declared at:** [line 1076](../../../runtime/object_model.hpp#L1076)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -10695,7 +10696,7 @@ auto result = object.class_id();
 void configure(int32_t texture,uint32_t first,uint32_t last,Fixed speed,bool reverse)
 ```
 
-- **Declared at:** [line 1071](../../../runtime/object_model.hpp#L1071)
+- **Declared at:** [line 1079](../../../runtime/object_model.hpp#L1079)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -10745,7 +10746,7 @@ object.configure(texture, first, last, speed, reverse);
 ActorData* entity_slot() const
 ```
 
-- **Declared at:** [line 1069](../../../runtime/object_model.hpp#L1069)
+- **Declared at:** [line 1077](../../../runtime/object_model.hpp#L1077)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ActorData *`. Check the purpose and failure notes before using the value.
@@ -10778,7 +10779,7 @@ auto result = object.entity_slot();
 void reset()
 ```
 
-- **Declared at:** [line 1073](../../../runtime/object_model.hpp#L1073)
+- **Declared at:** [line 1081](../../../runtime/object_model.hpp#L1081)
 - **Kind:** `cxx method`
 
 **Returns.** No value is returned; observe the documented state change or callback.
@@ -10811,7 +10812,7 @@ object.reset();
 void set_enabled(bool enabled)
 ```
 
-- **Declared at:** [line 1072](../../../runtime/object_model.hpp#L1072)
+- **Declared at:** [line 1080](../../../runtime/object_model.hpp#L1080)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -10853,7 +10854,7 @@ object.set_enabled(enabled);
 PaletteAnimationState state() const
 ```
 
-- **Declared at:** [line 1070](../../../runtime/object_model.hpp#L1070)
+- **Declared at:** [line 1078](../../../runtime/object_model.hpp#L1078)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `PaletteAnimationState`. Check the purpose and failure notes before using the value.
@@ -10886,7 +10887,7 @@ auto result = object.state();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1063](../../../runtime/object_model.hpp#L1063)
+- **Declared at:** [line 1071](../../../runtime/object_model.hpp#L1071)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -10919,7 +10920,7 @@ auto result = object.class_id();
 void burst(uint32_t count)
 ```
 
-- **Declared at:** [line 1049](../../../runtime/object_model.hpp#L1049)
+- **Declared at:** [line 1057](../../../runtime/object_model.hpp#L1057)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -10961,7 +10962,7 @@ object.burst(count);
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1044](../../../runtime/object_model.hpp#L1044)
+- **Declared at:** [line 1052](../../../runtime/object_model.hpp#L1052)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -10994,7 +10995,7 @@ auto result = object.class_id();
 ActorData* entity_slot() const
 ```
 
-- **Declared at:** [line 1045](../../../runtime/object_model.hpp#L1045)
+- **Declared at:** [line 1053](../../../runtime/object_model.hpp#L1053)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ActorData *`. Check the purpose and failure notes before using the value.
@@ -11027,7 +11028,7 @@ auto result = object.entity_slot();
 void play()
 ```
 
-- **Declared at:** [line 1047](../../../runtime/object_model.hpp#L1047)
+- **Declared at:** [line 1055](../../../runtime/object_model.hpp#L1055)
 - **Kind:** `cxx method`
 
 **Returns.** No value is returned; observe the documented state change or callback.
@@ -11060,7 +11061,7 @@ object.play();
 void set_enabled(bool value)
 ```
 
-- **Declared at:** [line 1050](../../../runtime/object_model.hpp#L1050)
+- **Declared at:** [line 1058](../../../runtime/object_model.hpp#L1058)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11102,7 +11103,7 @@ object.set_enabled(value);
 void set_lifetime(Fixed value)
 ```
 
-- **Declared at:** [line 1052](../../../runtime/object_model.hpp#L1052)
+- **Declared at:** [line 1060](../../../runtime/object_model.hpp#L1060)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11144,7 +11145,7 @@ object.set_lifetime(value);
 void set_max_particles(uint32_t value)
 ```
 
-- **Declared at:** [line 1053](../../../runtime/object_model.hpp#L1053)
+- **Declared at:** [line 1061](../../../runtime/object_model.hpp#L1061)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11186,7 +11187,7 @@ object.set_max_particles(value);
 void set_rate(Fixed value)
 ```
 
-- **Declared at:** [line 1051](../../../runtime/object_model.hpp#L1051)
+- **Declared at:** [line 1059](../../../runtime/object_model.hpp#L1059)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11228,7 +11229,7 @@ object.set_rate(value);
 ParticleEmitterState state() const
 ```
 
-- **Declared at:** [line 1046](../../../runtime/object_model.hpp#L1046)
+- **Declared at:** [line 1054](../../../runtime/object_model.hpp#L1054)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ParticleEmitterState`. Check the purpose and failure notes before using the value.
@@ -11261,7 +11262,7 @@ auto result = object.state();
 void stop()
 ```
 
-- **Declared at:** [line 1048](../../../runtime/object_model.hpp#L1048)
+- **Declared at:** [line 1056](../../../runtime/object_model.hpp#L1056)
 - **Kind:** `cxx method`
 
 **Returns.** No value is returned; observe the documented state change or callback.
@@ -11294,7 +11295,7 @@ object.stop();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 951](../../../runtime/object_model.hpp#L951)
+- **Declared at:** [line 959](../../../runtime/object_model.hpp#L959)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -11327,7 +11328,7 @@ auto result = object.class_id();
 bool enabled() const
 ```
 
-- **Declared at:** [line 953](../../../runtime/object_model.hpp#L953)
+- **Declared at:** [line 961](../../../runtime/object_model.hpp#L961)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `bool`. Check the purpose and failure notes before using the value.
@@ -11360,7 +11361,7 @@ auto result = object.enabled();
 ActorData* entity_slot() const
 ```
 
-- **Declared at:** [line 952](../../../runtime/object_model.hpp#L952)
+- **Declared at:** [line 960](../../../runtime/object_model.hpp#L960)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `ActorData *`. Check the purpose and failure notes before using the value.
@@ -11393,7 +11394,7 @@ auto result = object.entity_slot();
 void set_colors(uint32_t red,uint32_t green,uint32_t blue,uint32_t background_red,uint32_t background_green,uint32_t background_blue)
 ```
 
-- **Declared at:** [line 957](../../../runtime/object_model.hpp#L957)
+- **Declared at:** [line 965](../../../runtime/object_model.hpp#L965)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11445,7 +11446,7 @@ object.set_colors(red, green, blue, background_red, background_green, background
 void set_enabled(bool value)
 ```
 
-- **Declared at:** [line 954](../../../runtime/object_model.hpp#L954)
+- **Declared at:** [line 962](../../../runtime/object_model.hpp#L962)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11487,7 +11488,7 @@ object.set_enabled(value);
 void set_step(Fixed value)
 ```
 
-- **Declared at:** [line 960](../../../runtime/object_model.hpp#L960)
+- **Declared at:** [line 968](../../../runtime/object_model.hpp#L968)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11529,7 +11530,7 @@ object.set_step(value);
 void set_value(Fixed value)
 ```
 
-- **Declared at:** [line 956](../../../runtime/object_model.hpp#L956)
+- **Declared at:** [line 964](../../../runtime/object_model.hpp#L964)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -11571,7 +11572,7 @@ object.set_value(value);
 Fixed step() const
 ```
 
-- **Declared at:** [line 959](../../../runtime/object_model.hpp#L959)
+- **Declared at:** [line 967](../../../runtime/object_model.hpp#L967)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -11604,7 +11605,7 @@ auto result = object.step();
 Fixed value() const
 ```
 
-- **Declared at:** [line 955](../../../runtime/object_model.hpp#L955)
+- **Declared at:** [line 963](../../../runtime/object_model.hpp#L963)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `Fixed`. Check the purpose and failure notes before using the value.
@@ -12988,7 +12989,7 @@ auto result = object.world_affine();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1110](../../../runtime/object_model.hpp#L1110)
+- **Declared at:** [line 1118](../../../runtime/object_model.hpp#L1118)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -13647,7 +13648,7 @@ auto result = object.take_completion();
 int32_t align() const
 ```
 
-- **Declared at:** [line 940](../../../runtime/object_model.hpp#L940)
+- **Declared at:** [line 948](../../../runtime/object_model.hpp#L948)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -13713,7 +13714,7 @@ auto result = object.class_id();
 void clear_text()
 ```
 
-- **Declared at:** [line 926](../../../runtime/object_model.hpp#L926)
+- **Declared at:** [line 934](../../../runtime/object_model.hpp#L934)
 - **Kind:** `cxx method`
 
 **Returns.** No value is returned; observe the documented state change or callback.
@@ -13812,7 +13813,7 @@ auto result = object.entity_slot();
 int32_t font_index() const
 ```
 
-- **Declared at:** [line 943](../../../runtime/object_model.hpp#L943)
+- **Declared at:** [line 951](../../../runtime/object_model.hpp#L951)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -13845,7 +13846,7 @@ auto result = object.font_index();
 void set_align(int value)
 ```
 
-- **Declared at:** [line 942](../../../runtime/object_model.hpp#L942)
+- **Declared at:** [line 950](../../../runtime/object_model.hpp#L950)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -13887,7 +13888,7 @@ object.set_align(value);
 void set_color(uint32_t red,uint32_t green,uint32_t blue)
 ```
 
-- **Declared at:** [line 938](../../../runtime/object_model.hpp#L938)
+- **Declared at:** [line 946](../../../runtime/object_model.hpp#L946)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -13977,7 +13978,7 @@ object.set_enabled(value);
 void set_font_index(int value)
 ```
 
-- **Declared at:** [line 946](../../../runtime/object_model.hpp#L946)
+- **Declared at:** [line 954](../../../runtime/object_model.hpp#L954)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -14049,6 +14050,48 @@ object.set_number(value);
 
 **Trade-offs and warnings.** Call it only in the lifecycle phase described by the module. Validate indices, capacities and object state before use.
 
+<a id="epok-textcomponent-set-stopwatch-1"></a>
+
+## `epok::TextComponent::set_stopwatch`
+
+**Purpose.** Time-trial and HUD clocks, in minutes, seconds and hundredths.
+
+**Exact declaration**
+
+```cpp
+void set_stopwatch(Fixed seconds)
+```
+
+- **Declared at:** [line 927](../../../runtime/object_model.hpp#L927)
+- **Kind:** `cxx method`
+
+**Parameters**
+
+| Name | Type | Role | Meaning |
+| --- | --- | --- | --- |
+| `seconds` | `Fixed` | Input | Value supplied for `seconds`. See the exact type and module contract. |
+
+**Returns.** No value is returned; observe the documented state change or callback.
+
+**Use it when.** You need the object model module and the preconditions in the declaration are already satisfied.
+
+**Usage pattern**
+
+```cpp
+#include "object_model.hpp"
+
+// Assume these named values have been initialized with valid data:
+// Fixed seconds
+
+epok::TextComponent& object = /* obtain a valid instance */;
+
+object.set_stopwatch(seconds);
+```
+
+**Why choose it.** It provides direct, allocation-conscious access to the object model module. No exception-based error path is implied by the signature.
+
+**Trade-offs and warnings.** Call it only in the lifecycle phase described by the module. Validate indices, capacities and object state before use.
+
 <a id="epok-textcomponent-set-text-key-1"></a>
 
 ## `epok::TextComponent::set_text_key`
@@ -14061,7 +14104,7 @@ object.set_number(value);
 void set_text_key(int32_t key)
 ```
 
-- **Declared at:** [line 929](../../../runtime/object_model.hpp#L929)
+- **Declared at:** [line 937](../../../runtime/object_model.hpp#L937)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -14103,7 +14146,7 @@ object.set_text_key(key);
 bool set_text_word(uint32_t index,uint32_t packed)
 ```
 
-- **Declared at:** [line 936](../../../runtime/object_model.hpp#L936)
+- **Declared at:** [line 944](../../../runtime/object_model.hpp#L944)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -14189,7 +14232,7 @@ object.set_unsigned(value);
 void set_visible_glyphs(uint32_t count)
 ```
 
-- **Declared at:** [line 932](../../../runtime/object_model.hpp#L932)
+- **Declared at:** [line 940](../../../runtime/object_model.hpp#L940)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -14231,7 +14274,7 @@ object.set_visible_glyphs(count);
 void set_wrap(bool value)
 ```
 
-- **Declared at:** [line 939](../../../runtime/object_model.hpp#L939)
+- **Declared at:** [line 947](../../../runtime/object_model.hpp#L947)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -14273,7 +14316,7 @@ object.set_wrap(value);
 void show_all_text()
 ```
 
-- **Declared at:** [line 934](../../../runtime/object_model.hpp#L934)
+- **Declared at:** [line 942](../../../runtime/object_model.hpp#L942)
 - **Kind:** `cxx method`
 
 **Returns.** No value is returned; observe the documented state change or callback.
@@ -14306,7 +14349,7 @@ object.show_all_text();
 int32_t text_key() const
 ```
 
-- **Declared at:** [line 930](../../../runtime/object_model.hpp#L930)
+- **Declared at:** [line 938](../../../runtime/object_model.hpp#L938)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `int32_t`. Check the purpose and failure notes before using the value.
@@ -14339,7 +14382,7 @@ auto result = object.text_key();
 uint32_t text_word(uint32_t index) const
 ```
 
-- **Declared at:** [line 937](../../../runtime/object_model.hpp#L937)
+- **Declared at:** [line 945](../../../runtime/object_model.hpp#L945)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Parameters**
@@ -14381,7 +14424,7 @@ auto result = object.text_word(index);
 uint32_t visible_glyphs() const
 ```
 
-- **Declared at:** [line 933](../../../runtime/object_model.hpp#L933)
+- **Declared at:** [line 941](../../../runtime/object_model.hpp#L941)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint32_t`. Check the purpose and failure notes before using the value.
@@ -14454,7 +14497,7 @@ auto result = epok::tick_group_callback(group);
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1058](../../../runtime/object_model.hpp#L1058)
+- **Declared at:** [line 1066](../../../runtime/object_model.hpp#L1066)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -14487,7 +14530,7 @@ auto result = object.class_id();
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1102](../../../runtime/object_model.hpp#L1102)
+- **Declared at:** [line 1110](../../../runtime/object_model.hpp#L1110)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.
@@ -14520,7 +14563,7 @@ auto result = object.class_id();
 ActorComponent* default_root() override
 ```
 
-- **Declared at:** [line 1104](../../../runtime/object_model.hpp#L1104)
+- **Declared at:** [line 1112](../../../runtime/object_model.hpp#L1112)
 - **Kind:** `cxx method`
 
 **Returns.** Returns `ActorComponent *`. Check the purpose and failure notes before using the value.
@@ -14586,7 +14629,7 @@ auto result = object.class_id();
 void bind(Level& value, ObjectRegistry& table)
 ```
 
-- **Declared at:** [line 1743](../../../runtime/object_model.hpp#L1743)
+- **Declared at:** [line 1751](../../../runtime/object_model.hpp#L1751)
 - **Kind:** `cxx method`
 
 **Parameters**
@@ -14630,7 +14673,7 @@ object.bind(value, table);
 uint64_t class_id() const override
 ```
 
-- **Declared at:** [line 1739](../../../runtime/object_model.hpp#L1739)
+- **Declared at:** [line 1747](../../../runtime/object_model.hpp#L1747)
 - **Kind:** `cxx method`; qualifiers: `const`
 
 **Returns.** Returns `uint64_t`. Check the purpose and failure notes before using the value.

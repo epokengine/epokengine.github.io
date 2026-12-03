@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { playableRelease } from './playable-section.mjs';
 
 const root = path.resolve(import.meta.dirname, '../dist');
 const files = fs.readdirSync(root, { recursive: true }).filter(f => f.endsWith('.html'));
@@ -77,6 +78,12 @@ for (const required of [`/docs/releases/${version}/`, `Epok-Engine-${version}-Wi
   if (!homepage.includes(required)) errors.push(`Homepage is missing ${required}`);
 }
 if (!fs.existsSync(path.join(root, 'play/reactor-station.zip'))) errors.push('Dungeon Complete disc archive is missing');
+const playCredits = fs.readFileSync(path.join(root, 'play/credits/index.html'), 'utf8');
+if (!homepage.includes(`PLAYABLE PSX DEMO / ${playableRelease}`) ||
+    !playCredits.includes(`/docs/releases/${playableRelease}/`) ||
+    !playCredits.includes(`/tree/${playableRelease}/resources/templates/dungeon-complete`)) {
+  errors.push('Dungeon Complete demo provenance must match its packaged disc');
+}
 if (!homepage.includes(`href="${engineRepository}"`) || !homepage.includes(`git clone ${engineRepository}.git Epok`)) errors.push('Homepage source and clone links must use the current engine repository');
 const architectureSection = homepage.match(/<section id="architecture"[\s\S]*?<\/section>/)?.[0] || '';
 for (const required of ['architecture-diagram', 'architecture-flow', 'Epok Editor', 'Reflect. Cook. Build.', 'Epok Runtime', 'PsyQo / native MIPS', 'NEXT SIGNAL / UNDISCLOSED', 'PSX is the supported game target today;', '/docs/architecture/', 'architecture-caption']) if (!architectureSection.includes(required)) errors.push(`Architecture diagram missing ${required}`);
@@ -84,6 +91,7 @@ if (/N64|Nintendo|Sega|Saturn|Dreamcast|GameCube|PS2/i.test(architectureSection)
 if ((architectureSection.match(/class="architecture-stage /g) || []).length !== 3) errors.push('Architecture diagram must retain its three real pipeline stages');
 const featureItems = JSON.parse(fs.readFileSync(path.join(root, 'assets/features.json'), 'utf8'));
 const latestFeatures = JSON.parse(fs.readFileSync(path.join(root, '../latest-feature-highlights.json'), 'utf8'));
+if (latestFeatures.revision !== contentManifest.commit) errors.push('Featured source links must match the documentation revision');
 if (featureItems.length < 180 || (homepage.match(/data-feature data-category=/g) || []).length !== featureItems.length) errors.push('Feature explorer has missing static entries');
 if (new Set(featureItems.map(item => item.id)).size !== featureItems.length) errors.push('Feature explorer contains duplicate IDs');
 if (featureItems.filter(item => item.fresh).length !== latestFeatures.items.length) errors.push('Feature explorer is missing latest source-mapped highlights');

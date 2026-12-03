@@ -2,9 +2,9 @@
   "nugget_revision": "4a01183295182b8e7702c908e1efaaa8f4538ffd",
   "epok": {
     "headers": 149,
-    "types": 717,
-    "callables": 2735,
-    "properties": 3956
+    "types": 719,
+    "callables": 2737,
+    "properties": 3963
   },
   "psyqo": {
     "headers": 53,
@@ -467,10 +467,10 @@
       "family": "epok",
       "header": "gameplay_api.hpp",
       "slug": "gameplay-api",
-      "callables": 163,
-      "types": 42,
-      "properties": 150,
-      "source_sha256": "b05e40fea4a546f54e04885c7b9052331501f6c44ac5c1a73931624b764ac13f",
+      "callables": 164,
+      "types": 44,
+      "properties": 157,
+      "source_sha256": "c7624763266c91d25d03ceebcdeca1064dcde1d6ca91658766608902453e53c5",
       "diagnostics": []
     },
     {
@@ -757,10 +757,10 @@
       "family": "epok",
       "header": "object_model.hpp",
       "slug": "object-model",
-      "callables": 377,
+      "callables": 378,
       "types": 56,
       "properties": 175,
-      "source_sha256": "1641fe579775a569543c0d11d01989e096cdbb9f9e902359719eaadf3cd44c13",
+      "source_sha256": "510446465a0aeb0c10019779053cc5be11ee718c9620910cac2da90ee0bc09c7",
       "diagnostics": []
     },
     {

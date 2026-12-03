@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/epokengine/epok-engine",
-  "commit": "6d018533c57d94ea12e17817df3fbad5e6a5d639",
+  "commit": "75cfdd58e7f9fcb6d6ed57b46a9bf5df4f2772f7",
   "nugget_revision": "4a01183295182b8e7702c908e1efaaa8f4538ffd",
   "files": [
     "LICENSE",
@@ -296,6 +296,7 @@
     "docs/images/hierarchy-warnings.png",
     "docs/images/hud-strings.png",
     "docs/images/inspector-warnings.png",
+    "docs/images/meridian-race.gif",
     "docs/images/navigation2d.png",
     "docs/images/physics2d.png",
     "docs/images/platformer-2d.png",
@@ -334,6 +335,8 @@
     "docs/release-process.md",
     "docs/releases/v0.1.1.md",
     "docs/releases/v0.10.0.md",
+    "docs/releases/v0.11.0.md",
+    "docs/releases/v0.11.2.md",
     "docs/releases/v0.2.0.md",
     "docs/releases/v0.3.0.md",
     "docs/releases/v0.4.0.md",

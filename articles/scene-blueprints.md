@@ -47,4 +47,4 @@ Prefer event-driven work for one-time cues. A Tick graph runs repeatedly, so avo
 
 Older Entity/Behaviour maps and Blueprint formats must be recreated for the current Actor architecture; they are not silently converted. Scene Blueprints participate in reflection, generated source, per-bank actor tables and dependency invalidation. Their presence does not add a graph interpreter to the console.
 
-Reflection authoring requires the supported Windows/Linux toolchain. Validate your map's actual Play/export path and consult [Actors and Components](/docs/actors/) for pool and domain restrictions.
+Set up the [reflection tools for your host](/docs/getting-started/#install-and-run). Validate your map's Play and export paths. See [Actors and Components](/docs/actors/) for pool and domain restrictions.

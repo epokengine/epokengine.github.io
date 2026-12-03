@@ -66,6 +66,6 @@ Scene loading wires native instances and the per-map script into the Level lifec
 - No positional audio attenuation or automatic 2D/3D audio panning. `AudioComponent` is shared across domains, but that does not make it spatial audio.
 - No implicit legacy-project conversion and no drag/drop conversion between domains.
 - No unlimited runtime spawning.
-- Reflection/Blueprint authoring is provisioned on Windows x64 and Linux x86_64; macOS Apple Silicon editor support does not yet include that toolchain.
+- Blueprint authoring requires the reflection extractor and pinned libclang. See [host setup](/docs/getting-started/#install-and-run).
 
 Read [Existing projects and Actors](/docs/migration-actors/) before adapting a shipped project, and [2D worlds, 3D worlds and UI](/docs/worlds-2d/) before choosing a domain.

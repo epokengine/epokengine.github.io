@@ -1,7 +1,9 @@
-export function playableSection(version) {
+export const playableRelease = 'v0.10.0';
+
+export function playableSection() {
   return `<section id="playable-preview" class="section wrap playable" data-playable aria-labelledby="playable-title">
     <div class="playable-copy">
-      <p class="eyebrow">PLAYABLE PSX DEMO / ${version}</p>
+      <p class="eyebrow">PLAYABLE PSX DEMO / ${playableRelease}</p>
       <h2 id="playable-title">Dungeon Template</h2>
       <p>Enter Reactor Station, find the access key and take down the guardian. This is the PlayStation build of the third-person action template shipped with Epok.</p>
       <p><a class="text-link" href="/docs/dungeon-complete/">Explore the template <span aria-hidden="true">→</span></a></p>

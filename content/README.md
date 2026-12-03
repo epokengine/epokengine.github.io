@@ -63,7 +63,7 @@ the **[complete feature catalog](docs/features.md)**.
 | **Play full-motion video** | Import MP4, MOV, AVI, MKV or WebM clips and play them from a Blueprint node or Lua as [full-screen video](docs/video.md): streamed from CD with XA sound, decoded by the MDEC, previewed in the Inspector exactly as the console shows them. |
 | **Play sequenced music** | Convert MIDI and SoundFont instruments into a [MusicSequence](docs/assets.md#sequenced-psx-music) with a sample bank fitted to SPU memory. The **Epok Pulse** driver cooks timed SPU commands on the host; Target Preview auditions the cooked result, and sequences can also render to PCM WAV for XA conversion. |
 | **Add audio and UI** | Import [WAV, MP3, FLAC or OGG](docs/assets.md) for SPU sound effects and XA music, with trim, rate and normalization controls and host auditions. Build [HUDs](docs/hud.md) with text, atlases, nine-slice images, progress bars, buttons, check boxes, sliders and D-pad navigation, and translate them with a project string table. |
-| **Play and export** | Choose [embedded/windowed PCSX-Redux or PSX through NOTPSXSerial](docs/play.md), the current scene or whole game, and resident/CD/PC geometry. Customize loading transitions with synchronized picture/audio fades. Build PS-X executables, package physical-disc BIN/CUE or ISO images with a user-supplied system-area license, or [export a standalone PsyQo project](runtime/README.md). |
+| **Play and export** | Choose [embedded/windowed PCSX-Redux or PSX through NOTPSXSerial](docs/play.md), the current scene or whole game, and resident/CD/PC geometry. Customize loading transitions with synchronized picture/audio fades. Build PS-X executables, package physical-disc BIN/CUE or ISO images with optional system-area license data, or [export a standalone PsyQo project](runtime/README.md). |
 | **Automate the editor** | Connect an [MCP client](docs/mcp.md) to inspect and edit scenes, manage assets and scripts, generate dungeons, bake visibility, capture views, build games and control Play. Scene batches support Undo/Redo and revision checks; the local server is optional and off by default. |
 
 Projects live independently of the editor. Scenes, scripts and imported assets stay in your game folder; the engine owns the runtime and development tools.
@@ -123,7 +123,7 @@ xcode-select --install
 make run
 ```
 
-The setup script installs Rust and the upstream MIPS toolchain with Homebrew, builds pinned host audio/disc utilities under `.tools/macos/`, downloads PCSX-Redux into `.tools/macos/redux/`, and writes an untracked `Local.epokconfig`. Start Epok with `make run` or `./tools/run-macos.sh`; neither command requires changing your shell PATH.
+The setup script configures the local dependency paths, installs Rust and the PCSX-Redux MIPS toolchain with Homebrew, and builds pinned audio and disc utilities under `.tools/macos/`. If PCSX-Redux is missing, setup downloads and verifies the current Apple Silicon build from the upstream catalog. Start Epok with `make run` or `./tools/run-macos.sh`.
 
 On Linux x86_64, run:
 
@@ -144,7 +144,7 @@ system `PATH`; the local compiler build can take several minutes.
 3. Press **Play** to compile and run the game.
 4. Use **Pause**, **Step** and **Stop** to inspect it. Save scene changes with **Ctrl+S**.
 
-Choose **Dungeon Complete** for the Reactor Station action game with combat, a boss, inventory, trading, MIDI music and PocketStation mining. Choose **Dungeon** for the procedural starter, **Third Person** for an animated player and orbit camera in an editable arena, or **Platformer 2D** for a side-scroller. **Basic** provides an empty world and an editable, inert GameRoot Actor; **Sample** provides the small Spinner behavior. All six templates offer C++, Blueprint or Lua AOT authoring, including editable game policies and ordinary widget classes in Dungeon Complete. Edit Lua source directly; its generated C++ is a build artifact. See [starter classes and roles](docs/starter-templates.md). Every project can use the three authoring systems together.
+Choose **Dungeon Complete** for the Reactor Station action game with combat, a boss, inventory, trading, MIDI music and PocketStation mining. Choose **Dungeon** for the procedural starter, **Third Person** for an animated player and orbit camera in an editable arena, or **Platformer 2D** for a side-scroller. **Basic** provides an empty world and an editable, inert GameRoot Actor; **Sample** provides the small Spinner behavior. These six templates offer C++, Blueprint or Lua AOT authoring, including editable game policies and ordinary widget classes in Dungeon Complete. Choose **Race** for a Lua antigravity time trial with an editable spline circuit, vertical loops and boost pads. Edit Lua source directly; its generated C++ is a build artifact. See [starter classes and roles](docs/starter-templates.md). Every project can use the three authoring systems together.
 
 See [Getting started](docs/getting-started.md) for configuration and troubleshooting.
 
@@ -156,7 +156,7 @@ See [Getting started](docs/getting-started.md) for configuration and troubleshoo
 | `cargo run --locked` | Open the project Hub |
 | `cargo run --locked -- --project examples/sample-game` | Open the included sample project |
 | `cargo build --locked --release` | Build the optimized editor |
-| `make app` (macOS) | Build `Epok Engine.app` and optionally replace its Desktop copy |
+| `make app` (macOS) | Build `EpokEngine.app` and optionally replace its Desktop copy |
 | `cargo test --locked` | Run the default Rust test suite |
 | `.\.tools\mips\bin\make.exe check` | Run formatting, tests, Clippy and the debug build |
 
